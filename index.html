@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travian Europe — Alliance Field Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roman: #378ADD;
+    --roman-light: #E6F1FB;
+    --roman-dark: #0C447C;
+    --gaul: #639922;
+    --gaul-light: #EAF3DE;
+    --gaul-dark: #27500A;
+    --teuton: #D85A30;
+    --teuton-light: #FAECE7;
+    --teuton-dark: #712B13;
+    --vp: #c8a855;
+    --bg: #0b0d10;
+    --bg2: #0f1215;
+    --bg3: #161a1e;
+    --surface: #1a1f24;
+    --surface2: #232a30;
+    --border: rgba(150,180,220,0.12);
+    --border2: rgba(150,180,220,0.25);
+    --gold: #c8a855;
+    --gold-light: #e8cc88;
+    --silver: #a8bcd0;
+    --text: #dce8f0;
+    --text2: #8aa0b4;
+    --text3: #4a6070;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(55,138,221,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(99,153,34,0.05) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(200,168,85,0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* Header */
+  header {
+    padding: 56px 24px 44px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--silver);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.7;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(26px, 5vw, 50px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  h1 span { color: var(--gold-light); }
+
+  .header-sub {
+    font-size: 16px;
+    color: var(--text2);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  .server-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 6px 16px;
+    background: rgba(200,168,85,0.08);
+    border: 1px solid rgba(200,168,85,0.25);
+    border-radius: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  /* Nav tabs */
+  .nav {
+    display: flex;
+    gap: 4px;
+    margin: 36px 0 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text2);
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .nav-btn:hover { color: var(--text); background: var(--surface2); }
+
+  .nav-btn.active {
+    color: var(--text);
+    background: var(--surface2);
+    box-shadow: inset 0 0 0 1px var(--border2);
+  }
+
+  .nav-btn .nb-icon { font-size: 16px; display: block; margin-bottom: 2px; }
+  .nav-btn .nb-sub { font-family: 'Crimson Pro', serif; font-size: 11px; font-style: italic; color: var(--text3); letter-spacing: 0; display: block; margin-top: 1px; }
+  .nav-btn.active .nb-sub { color: var(--text2); }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── HOW THIS SERVER WORKS section ── */
+  .explainer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+
+  .exp-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+
+  .exp-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    margin-bottom: 5px;
+  }
+
+  .exp-text { font-size: 14px; color: var(--text2); line-height: 1.55; }
+
+  .vp-highlight {
+    background: rgba(200,168,85,0.07);
+    border: 1px solid rgba(200,168,85,0.2);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+  }
+
+  .vp-highlight h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .vp-rule {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 7px;
+    color: var(--text2);
+  }
+
+  .vp-rule:last-child { margin-bottom: 0; }
+  .vp-dot { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+
+  /* ── TRIBE PANELS ── */
+  .tribe-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tribe-tab {
+    flex: 1;
+    min-width: 110px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    color: var(--text2);
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .tribe-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tribe-tab[data-t="roman"]::after { background: var(--roman); }
+  .tribe-tab[data-t="gaul"]::after { background: var(--gaul); }
+  .tribe-tab[data-t="teuton"]::after { background: var(--teuton); }
+  .tribe-tab.active::after { opacity: 1; }
+  .tribe-tab.active { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+  .tribe-tab .tt-icon { font-size: 20px; display: block; margin-bottom: 3px; }
+  .tribe-tab .tt-role { font-family: 'Crimson Pro', serif; font-size: 11px; font-style: italic; letter-spacing: 0; color: var(--text3); margin-top: 2px; display: block; }
+  .tribe-tab.active .tt-role { color: var(--text2); }
+
+  .tribe-body { display: none; }
+  .tribe-body.active { display: block; animation: fadeUp 0.25s ease; }
+
+  .tribe-intro {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  .tribe-bar { width: 3px; align-self: stretch; border-radius: 2px; flex-shrink: 0; min-height: 36px; }
+
+  .tribe-intro h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--text); margin-bottom: 4px;
+  }
+
+  .tribe-intro p { font-size: 14px; color: var(--text2); font-style: italic; line-height: 1.5; }
+
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+  .tag {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 0.08em;
+    padding: 3px 9px; border-radius: 2px; border: 1px solid;
+  }
+
+  /* Phases */
+  .phase {
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .phase:hover { border-color: var(--border2); }
+
+  .ph-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    cursor: pointer; user-select: none;
+  }
+  .ph-header:hover { background: var(--surface2); }
+
+  .ph-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700;
+    flex-shrink: 0; border: 1px solid;
+  }
+
+  .ph-titles { flex: 1; }
+  .ph-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.03em; }
+  .ph-sub { font-size: 13px; color: var(--text3); font-style: italic; margin-top: 1px; }
+  .ph-chev { color: var(--text3); transition: transform 0.22s; font-size: 11px; flex-shrink: 0; }
+  .phase.open .ph-chev { transform: rotate(180deg); }
+
+  .ph-body {
+    display: none;
+    padding: 2px 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .phase.open .ph-body { display: block; }
+
+  /* Content blocks */
+  .sec-label {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 0.2em;
+    color: var(--text3); text-transform: uppercase;
+    margin: 16px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(150,180,220,0.05);
+    font-size: 15px; line-height: 1.6;
+  }
+  .step:last-of-type { border-bottom: none; }
+  .step-ic { font-size: 14px; flex-shrink: 0; margin-top: 3px; width: 18px; text-align: center; }
+  .step strong { color: var(--text); font-weight: 600; }
+
+  .tip {
+    margin-top: 12px; padding: 11px 14px;
+    background: rgba(200,168,85,0.05);
+    border: 1px solid rgba(200,168,85,0.18);
+    border-radius: 3px;
+    font-size: 13px; color: var(--text2); font-style: italic; line-height: 1.55;
+  }
+  .tip::before { content: '★ '; color: var(--gold); font-style: normal; }
+
+  .warn {
+    margin-top: 12px; padding: 11px 14px;
+    background: rgba(216,90,48,0.06);
+    border: 1px solid rgba(216,90,48,0.2);
+    border-radius: 3px;
+    font-size: 13px; color: #d4a090; font-style: italic; line-height: 1.55;
+  }
+  .warn::before { content: '⚠ '; font-style: normal; color: var(--teuton); }
+
+  .vp-note {
+    margin-top: 12px; padding: 11px 14px;
+    background: rgba(55,138,221,0.06);
+    border: 1px solid rgba(55,138,221,0.2);
+    border-radius: 3px;
+    font-size: 13px; color: #90b8d4; font-style: italic; line-height: 1.55;
+  }
+  .vp-note::before { content: '◆ VP: '; font-style: normal; color: var(--roman); font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.05em; }
+
+  .build-list { counter-reset: bl; list-style: none; margin-top: 8px; }
+  .build-list li {
+    counter-increment: bl;
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 6px 0; border-bottom: 1px solid rgba(150,180,220,0.05);
+    font-size: 14px;
+  }
+  .build-list li::before {
+    content: counter(bl);
+    font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700;
+    color: var(--text3);
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 50%; width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  .troop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 12px; }
+
+  .troop-card {
+    padding: 12px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  .troop-name { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .troop-desc { font-size: 13px; color: var(--text2); font-style: italic; line-height: 1.4; }
+  .troop-tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .ttag {
+    font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.07em;
+    padding: 2px 7px; border-radius: 2px; border: 1px solid;
+  }
+  .t-atk { color: #D85A30; border-color: rgba(216,90,48,0.35); background: rgba(216,90,48,0.07); }
+  .t-def { color: #378ADD; border-color: rgba(55,138,221,0.35); background: rgba(55,138,221,0.07); }
+  .t-scout { color: #639922; border-color: rgba(99,153,34,0.35); background: rgba(99,153,34,0.07); }
+  .t-cav { color: var(--gold); border-color: rgba(200,168,85,0.35); background: rgba(200,168,85,0.07); }
+
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+  .ref-table th { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.12em; color: var(--text3); text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); font-weight: 400; }
+  .ref-table td { padding: 8px 10px; border-bottom: 1px solid rgba(150,180,220,0.05); color: var(--text2); vertical-align: top; }
+  .ref-table td:first-child { color: var(--text); font-weight: 600; font-size: 13px; }
+  .ref-table tr:last-child td { border-bottom: none; }
+
+  /* Role cards on alliance page */
+  .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+
+  .role-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+  .role-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .role-desc { font-size: 14px; color: var(--text2); line-height: 1.55; }
+  .role-best { font-size: 12px; color: var(--text3); font-style: italic; margin-top: 8px; }
+
+  /* Divider */
+  .ornament { text-align: center; color: var(--text3); font-size: 14px; letter-spacing: 10px; margin: 30px 0; opacity: 0.4; }
+
+  /* Global tips */
+  .global-tips {
+    margin: 8px 0 36px;
+    padding: 24px 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .global-tips h3 { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold-light); margin-bottom: 14px; letter-spacing: 0.05em; }
+
+  footer {
+    text-align: center;
+    padding: 28px 24px 44px;
+    border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text3); font-style: italic;
+  }
+
+  @media (max-width: 580px) {
+    .tribe-tab .tt-role { display: none; }
+    h1 { font-size: 26px; }
+    .nav-btn .nb-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <p class="header-eyebrow">Alliance Field Manual · Annual Special Edition</p>
+    <h1>Travian <span>Europe</span> Guide</h1>
+    <p class="header-sub">Beginner's handbook for the Annual Special server — Victory Points, not World Wonders</p>
+    <div class="server-badge">⚑ Europe 2 · Ancient Europe Map · Victory Points Server</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TOP NAV -->
+  <div class="nav">
+    <button class="nav-btn active" onclick="switchPanel('how', this)">
+      <span class="nb-icon">🗺</span>
+      How This Server Works
+      <span class="nb-sub">Key differences</span>
+    </button>
+    <button class="nav-btn" onclick="switchPanel('tribes', this)">
+      <span class="nb-icon">⚔️</span>
+      Tribe Guides
+      <span class="nb-sub">Romans · Gauls · Teutons</span>
+    </button>
+    <button class="nav-btn" onclick="switchPanel('alliance', this)">
+      <span class="nb-icon">🤝</span>
+      Alliance Roles
+      <span class="nb-sub">How to win together</span>
+    </button>
+  </div>
+
+  <!-- ============ PANEL 1: HOW THIS SERVER WORKS ============ -->
+  <div class="panel active" id="panel-how">
+
+    <div class="explainer-grid">
+      <div class="exp-card">
+        <span class="exp-icon">🌍</span>
+        <div class="exp-title">Ancient Europe Map</div>
+        <div class="exp-text">The map is shaped like historical Europe, divided into 87 named regions. Your starting location is within one of those regions.</div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🏆</span>
+        <div class="exp-title">No World Wonder</div>
+        <div class="exp-text">Unlike standard servers, there is no Wonder of the World to build. The winner is the alliance with the most Victory Points when the server ends on its set end date.</div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🗡</span>
+        <div class="exp-title">Control Regions</div>
+        <div class="exp-text">Your alliance wins a region by having more than 50% of its population. Controlling regions earns Victory Points every single day.</div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">⚡</span>
+        <div class="exp-title">Ancient Powers</div>
+        <div class="exp-text">Each region contains an Ancient Power (similar to artefacts). If your alliance controls the region, members can activate that power for 24 hours using a Treasury building.</div>
+      </div>
+    </div>
+
+    <div class="vp-highlight">
+      <h3>How Victory Points Work — Read This First</h3>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>Every day, every village in a region controlled by your alliance earns Victory Points. The more population you have in the region, the more VP your village gets.</span></div>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>A region is "controlled" when your alliance has more than 50% of the total population in it. Your village population is what counts — grow big!</span></div>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>If you are inactive for 72+ hours, your village stops earning VPs. Those VPs are redistributed to active alliance members. Stay active!</span></div>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>If you leave your alliance, you lose 50% of your stored VPs immediately. Never leave the alliance unless your leader says so.</span></div>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>If your village is conquered by an enemy, the new owner keeps 75% of your VPs. Losing a village is very costly — defend well.</span></div>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>A region must have at least 4,000 combined population from the top 5 alliances to unlock and start producing VPs. Early game, focus on growing fast.</span></div>
+    </div>
+
+    <div class="phase open">
+      <div class="ph-header" onclick="togglePhase(this)">
+        <div class="ph-num" style="color:var(--gold);border-color:rgba(200,168,85,0.35);background:rgba(200,168,85,0.07)">1</div>
+        <div class="ph-titles">
+          <div class="ph-title">What's different from a normal server?</div>
+          <div class="ph-sub">Key things you need to know before you start</div>
+        </div>
+        <span class="ph-chev">▼</span>
+      </div>
+      <div class="ph-body">
+        <div class="step"><span class="step-ic">🗺</span><span>You spawn in a specific region of the Ancient Europe map. Your starting region matters — being in a high-VP region means every village earns more points daily.</span></div>
+        <div class="step"><span class="step-ic">📅</span><span>The server has a <strong>fixed end date</strong>. The alliance with the most total VP when the clock hits zero wins. This means you can't "come from behind" at the last minute by building a Wonder — you have to earn VPs consistently throughout.</span></div>
+        <div class="step"><span class="step-ic">🏛</span><span>To use Ancient Powers, you need a <strong>Treasury building</strong> (level 10 for small/village-scope powers, level 20 for account-wide powers). Build this mid-game — it's your key to activating powerful bonuses.</span></div>
+        <div class="step"><span class="step-ic">🚫</span><span>There are <strong>no confederacies</strong> on the Annual Special server. You can only be in one alliance. Choose your alliance wisely and stay loyal — leaving costs you 50% of your VPs.</span></div>
+        <div class="step"><span class="step-ic">🏗</span><span>Resource fields and key economy buildings (Main Building, Warehouse, Granary) build <strong>25% faster</strong> than on a normal server. This means your economy gets going quicker — take advantage of this early.</span></div>
+        <div class="step"><span class="step-ic">🐴</span><span>The <strong>Keep Tribe on Conquer</strong> feature is active — if your village gets conquered, the new owner keeps your tribe identity. This changes some conquest strategies.</span></div>
+        <div class="tip">Your two most important numbers on this server are: your village <strong>population</strong> (which determines regional control) and your alliance's total <strong>Victory Points</strong>. Check both daily.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-header" onclick="togglePhase(this)">
+        <div class="ph-num" style="color:var(--gold);border-color:rgba(200,168,85,0.35);background:rgba(200,168,85,0.07)">2</div>
+        <div class="ph-titles">
+          <div class="ph-title">How to win the server</div>
+          <div class="ph-sub">The big picture strategy for your alliance</div>
+        </div>
+        <span class="ph-chev">▼</span>
+      </div>
+      <div class="ph-body">
+        <table class="ref-table">
+          <tr><th>Priority</th><th>Goal</th><th>Why it matters</th></tr>
+          <tr><td>1st</td><td>Grow your population fast</td><td>Population determines regional control. Bigger village = more VP per day.</td></tr>
+          <tr><td>2nd</td><td>Control your home region</td><td>Your alliance needs 50%+ of population in the region to earn VPs from it.</td></tr>
+          <tr><td>3rd</td><td>Settle a 2nd village</td><td>Two villages earning VP is twice as powerful as one. This is a major mid-game goal.</td></tr>
+          <tr><td>4th</td><td>Expand into high-VP regions</td><td>Some regions produce more VP/day. Controlling them is worth fighting over.</td></tr>
+          <tr><td>5th</td><td>Defend what you hold</td><td>An enemy conquering your village gives them 75% of your stored VPs. Protect villages aggressively.</td></tr>
+          <tr><td>6th</td><td>Build a Treasury</td><td>Unlocks Ancient Powers — powerful buffs that give your alliance advantages in combat and economy.</td></tr>
+        </table>
+        <div class="vp-note">Every single day you don't earn VPs is a day your enemies are getting ahead. Consistency matters far more on this server than on regular Travian. Log in daily.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-header" onclick="togglePhase(this)">
+        <div class="ph-num" style="color:var(--gold);border-color:rgba(200,168,85,0.35);background:rgba(200,168,85,0.07)">3</div>
+        <div class="ph-titles">
+          <div class="ph-title">Ancient Powers explained</div>
+          <div class="ph-sub">The special bonuses you unlock by controlling regions</div>
+        </div>
+        <span class="ph-chev">▼</span>
+      </div>
+      <div class="ph-body">
+        <div class="step"><span class="step-ic">🏛</span><span>To activate an Ancient Power, you need a <strong>Treasury building</strong> in any village. Level 10 for small powers, level 20 for large or account-wide powers.</span></div>
+        <div class="step"><span class="step-ic">⚡</span><span>Each power lasts <strong>24 hours</strong> — you get one free activation per day. Extra activations cost Gold.</span></div>
+        <div class="step"><span class="step-ic">🗺</span><span>Different regions have different powers. Common types include: production boosts, troop speed bonuses, reduced crop consumption, attack/defence bonuses, and faster building times.</span></div>
+        <div class="step"><span class="step-ic">📍</span><span>You can activate a power from <strong>any village</strong> as long as your alliance controls the region containing that power — you don't have to be physically in that region.</span></div>
+        <div class="step"><span class="step-ic">🔒</span><span>You can only have <strong>one account-wide power</strong> active at a time, but one power per village for village-scope powers. Coordinate with your alliance to activate the most useful ones.</span></div>
+        <div class="tip">Ask your alliance leader which Ancient Power your region has and when to activate it. A well-timed combat power during a big battle can completely change the outcome.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ PANEL 2: TRIBE GUIDES ============ -->
+  <div class="panel" id="panel-tribes">
+
+    <div class="tribe-selector">
+      <button class="tribe-tab active" data-t="roman" onclick="switchTribe('roman', this)">
+        <span class="tt-icon">🏛</span>
+        Romans
+        <span class="tt-role">Balanced growers</span>
+      </button>
+      <button class="tribe-tab" data-t="gaul" onclick="switchTribe('gaul', this)">
+        <span class="tt-icon">🛡</span>
+        Gauls
+        <span class="tt-role">Defenders & scouts</span>
+      </button>
+      <button class="tribe-tab" data-t="teuton" onclick="switchTribe('teuton', this)">
+        <span class="tt-icon">⚔️</span>
+        Teutons
+        <span class="tt-role">Raiders & attackers</span>
+      </button>
+    </div>
+
+    <!-- ROMANS -->
+    <div class="tribe-body active" id="tb-roman">
+      <div class="tribe-intro">
+        <div class="tribe-bar" style="background:var(--roman)"></div>
+        <div>
+          <h2>Romans — Population Growers</h2>
+          <p>Romans build a field AND a building at the same time. On this VP server, this unique ability means they can grow their village population faster than anyone else — and population is what wins regions.</p>
+          <div class="tags">
+            <span class="tag" style="color:var(--roman);border-color:rgba(55,138,221,0.4);background:rgba(55,138,221,0.06)">Dual Build</span>
+            <span class="tag" style="color:var(--roman);border-color:rgba(55,138,221,0.4);background:rgba(55,138,221,0.06)">Fast Growth</span>
+            <span class="tag" style="color:var(--roman);border-color:rgba(55,138,221,0.4);background:rgba(55,138,221,0.06)">Strong Wall</span>
+            <span class="tag" style="color:var(--roman);border-color:rgba(55,138,221,0.4);background:rgba(55,138,221,0.06)">VP Powerhouse</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase open">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--roman);border-color:rgba(55,138,221,0.35);background:rgba(55,138,221,0.07)">I</div>
+          <div class="ph-titles"><div class="ph-title">Days 1–3 — Economy First</div><div class="ph-sub">Use your dual build advantage from minute one</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">🌾</span><span>Upgrade all <strong>4 Cropland</strong> fields to level 1 then level 2 immediately. Crop feeds your troops and your growing population.</span></div>
+          <div class="step"><span class="step-ic">🪵</span><span>Upgrade <strong>Woodcutter, Clay Pit, Iron Mine</strong> to level 1 then level 2. Wood and Clay are needed most for early buildings.</span></div>
+          <div class="step"><span class="step-ic">🏗</span><span>Upgrade <strong>Main Building</strong> to level 3 — always use this as your village building slot while field upgrades run in the field slot.</span></div>
+          <div class="step"><span class="step-ic">🏪</span><span>Build <strong>Warehouse</strong> and <strong>Granary</strong>. On this server they build 25% faster — take advantage of that early.</span></div>
+          <div class="tip">Romans are the ONLY tribe that can upgrade a field and a building simultaneously. Always have both slots working. This is your biggest advantage for VP farming — don't waste it.</div>
+          <div class="vp-note">Population grows as you build more buildings and upgrade fields. Every new building level adds population — and population is what gives your alliance regional control and earns daily VPs.</div>
+          <ol class="build-list">
+            <li>Croplands ×4 → level 2 (field slot)</li>
+            <li>Main Building → level 3 (village slot)</li>
+            <li>Woodcutter, Clay Pit, Iron Mine → level 2 (field slot)</li>
+            <li>Warehouse → level 2 (village slot)</li>
+            <li>Granary → level 2 (village slot)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--roman);border-color:rgba(55,138,221,0.35);background:rgba(55,138,221,0.07)">II</div>
+          <div class="ph-titles"><div class="ph-title">Days 4–7 — First Troops & Defence</div><div class="ph-sub">Protect your growing village while the economy keeps climbing</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">🏠</span><span>Build a <strong>Rally Point</strong> — essential to see incoming attacks and coordinate troop movements.</span></div>
+          <div class="step"><span class="step-ic">⚔️</span><span>Build a <strong>Barracks</strong> and start training <strong>Legionnaires</strong>. Keep the queue full constantly.</span></div>
+          <div class="step"><span class="step-ic">📈</span><span>Continue upgrading all fields — aim for level 3 across the board by end of day 7. Never stop the economy.</span></div>
+          <div class="step"><span class="step-ic">🏰</span><span>Build a <strong>City Wall</strong> early — Romans have the strongest wall. Even level 5 significantly multiplies your troop defence.</span></div>
+          <div class="step"><span class="step-ic">🏛</span><span>Build an <strong>Embassy</strong> (level 1 is enough for now) — required to stay in the alliance and receive VP from your region.</span></div>
+          <div class="warn">On this server, enemies may attack you specifically to conquer your village and steal your stored Victory Points. Don't leave your village empty of troops — especially at night.</div>
+          <div class="troop-grid">
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--roman)">Legionnaire</div>
+              <div class="troop-desc">All-around solid troop. Good early defender and attacker. Train these constantly.</div>
+              <div class="troop-tags"><span class="ttag t-atk">Attack</span><span class="ttag t-def">Defence</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--roman);border-color:rgba(55,138,221,0.35);background:rgba(55,138,221,0.07)">III</div>
+          <div class="ph-titles"><div class="ph-title">Days 8–25 — Grow Population & Build Treasury</div><div class="ph-sub">Your population = your VP contribution. Make it count.</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">📈</span><span>Push all resource fields toward <strong>level 5–7</strong>. Higher field levels = more resources = faster building = more population.</span></div>
+          <div class="step"><span class="step-ic">🏗</span><span>Build as many village buildings as you can — every building adds to your population and increases your VP contribution in the region.</span></div>
+          <div class="step"><span class="step-ic">🏛</span><span>Build a <strong>Treasury</strong> and upgrade it to <strong>level 10</strong>. This is critical on this server — it lets you activate Ancient Powers that give your whole alliance bonuses.</span></div>
+          <div class="step"><span class="step-ic">🔨</span><span>Build a <strong>Smithy</strong> and start researching upgrades for Legionnaires. Defence upgrades are especially important — you're protecting VPs.</span></div>
+          <div class="step"><span class="step-ic">🏰</span><span>Keep upgrading the <strong>City Wall</strong> to level 10+. A strong wall means enemies need a much larger force to conquer your village.</span></div>
+          <div class="step"><span class="step-ic">🏘</span><span>Start planning your <strong>second village</strong>. Build a <strong>Residence</strong> to level 10, then train 3 settlers. A second village in a high-VP region doubles your daily VP income.</span></div>
+          <div class="vp-note">Every village building you complete adds to your population, which increases your share of regional VP production. On this server, building tall is even more important than on standard servers.</div>
+          <ol class="build-list">
+            <li>All fields → level 5</li>
+            <li>City Wall → level 10</li>
+            <li>Treasury → level 10 (activate Ancient Powers!)</li>
+            <li>Academy → level 5</li>
+            <li>Smithy → level 5</li>
+            <li>Residence → level 10 (prepare settlers for 2nd village)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--roman);border-color:rgba(55,138,221,0.35);background:rgba(55,138,221,0.07)">IV</div>
+          <div class="ph-titles"><div class="ph-title">Mid/Late Game — Defend Your VP & Expand</div><div class="ph-sub">Every village you lose costs the alliance dearly</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">🛡</span><span>Mass-produce <strong>Praetoreans</strong> (best Roman defensive infantry) to protect your villages from conquest. Station them at home and reinforce alliance-mates when they're under attack.</span></div>
+          <div class="step"><span class="step-ic">⚔️</span><span>Build <strong>Equites Imperatoris</strong> cavalry if your alliance needs offensive power to push enemies out of contested regions.</span></div>
+          <div class="step"><span class="step-ic">🏘</span><span>Settle your second (and even third) village in regions your alliance is trying to control. More of your villages in a region = more regional population = more control = more VP.</span></div>
+          <div class="step"><span class="step-ic">📋</span><span>Coordinate with your leader daily. They will tell you which regions to grow into and when to reinforce alliance-mates who are under attack.</span></div>
+          <div class="troop-grid">
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--roman)">Praetorean</div>
+              <div class="troop-desc">Best Roman defender. The backbone of village defence against VP-stealing conquerors.</div>
+              <div class="troop-tags"><span class="ttag t-def">Defence</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--roman)">Equites Imp.</div>
+              <div class="troop-desc">Powerful cavalry for pushing enemies out of regions you want to control.</div>
+              <div class="troop-tags"><span class="ttag t-atk">Attack</span><span class="ttag t-cav">Cavalry</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--roman)">Equites Caes.</div>
+              <div class="troop-desc">Best Roman defensive cavalry. Add to your home defence alongside Praetoreans.</div>
+              <div class="troop-tags"><span class="ttag t-def">Defence</span><span class="ttag t-cav">Cavalry</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAULS -->
+    <div class="tribe-body" id="tb-gaul">
+      <div class="tribe-intro">
+        <div class="tribe-bar" style="background:var(--gaul)"></div>
+        <div>
+          <h2>Gauls — Speed & Security</h2>
+          <p>Gauls have the fastest troops and the Trapper passive defence. On this VP server, their speed means they can rush reinforcements to any threatened village before it's conquered — a critical capability when VPs are at stake.</p>
+          <div class="tags">
+            <span class="tag" style="color:var(--gaul);border-color:rgba(99,153,34,0.4);background:rgba(99,153,34,0.06)">Fastest Troops</span>
+            <span class="tag" style="color:var(--gaul);border-color:rgba(99,153,34,0.4);background:rgba(99,153,34,0.06)">Best Defence</span>
+            <span class="tag" style="color:var(--gaul);border-color:rgba(99,153,34,0.4);background:rgba(99,153,34,0.06)">Passive Trapper</span>
+            <span class="tag" style="color:var(--gaul);border-color:rgba(99,153,34,0.4);background:rgba(99,153,34,0.06)">VP Protector</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase open">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--gaul);border-color:rgba(99,153,34,0.35);background:rgba(99,153,34,0.07)">I</div>
+          <div class="ph-titles"><div class="ph-title">Days 1–3 — Economy First</div><div class="ph-sub">Get the Trapper working and start growing fast</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">🌾</span><span>Upgrade all <strong>4 Cropland</strong> fields to level 1 then level 2. Gauls field large defensive armies — crop is always critical.</span></div>
+          <div class="step"><span class="step-ic">🪵</span><span>Upgrade <strong>Woodcutter, Clay Pit, Iron Mine</strong> to level 1 then level 2.</span></div>
+          <div class="step"><span class="step-ic">🏗</span><span>Upgrade <strong>Main Building</strong> to level 3 immediately.</span></div>
+          <div class="step"><span class="step-ic">🪤</span><span>Upgrade the <strong>Trapper</strong> to level 5 immediately. This passively catches enemy raiding troops while you're offline — an automatic VP protector.</span></div>
+          <div class="step"><span class="step-ic">🏪</span><span>Build <strong>Warehouse</strong> and <strong>Granary</strong> to level 2.</span></div>
+          <div class="tip">The Trapper captures enemy troops automatically. On a VP server where enemies want to conquer your village, even a small Trapper deters casual raiders and protects your stored Victory Points.</div>
+          <ol class="build-list">
+            <li>Croplands ×4 → level 2</li>
+            <li>Main Building → level 3</li>
+            <li>Woodcutter, Clay Pit, Iron Mine → level 2</li>
+            <li>Trapper → level 5</li>
+            <li>Warehouse + Granary → level 2</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--gaul);border-color:rgba(99,153,34,0.35);background:rgba(99,153,34,0.07)">II</div>
+          <div class="ph-titles"><div class="ph-title">Days 4–7 — Troops & Scouting</div><div class="ph-sub">Swordsmen protect your VPs, Pathfinders keep your alliance informed</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">🏠</span><span>Build <strong>Rally Point</strong> — essential to monitor incoming attacks on your VP-holding villages.</span></div>
+          <div class="step"><span class="step-ic">⚔️</span><span>Build <strong>Barracks</strong> and train <strong>Swordsmen</strong> — the best defensive infantry in the game. An enemy needs a large army to take a well-defended Gaul village.</span></div>
+          <div class="step"><span class="step-ic">🏇</span><span>Build a <strong>Stable</strong> and train <strong>Pathfinders</strong> immediately. Scout enemy villages to know their troop counts before they attack you.</span></div>
+          <div class="step"><span class="step-ic">🏛</span><span>Build an <strong>Embassy</strong> (level 1) — required to be in the alliance and receive regional VPs.</span></div>
+          <div class="troop-grid">
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--gaul)">Swordsman</div>
+              <div class="troop-desc">Best defensive infantry in the game. The reason Gaul villages are very hard to conquer.</div>
+              <div class="troop-tags"><span class="ttag t-def">Defence</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--gaul)">Pathfinder</div>
+              <div class="troop-desc">Fast scouts. Always have some available — intelligence about enemy movements protects your VPs.</div>
+              <div class="troop-tags"><span class="ttag t-scout">Scout</span></div>
+            </div>
+          </div>
+          <div class="vp-note">Gaul speed means your reinforcements arrive faster than any other tribe. If an ally is under attack, you can send Swordsmen to reach them before the enemy army does. This makes you the alliance's best emergency defender.</div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--gaul);border-color:rgba(99,153,34,0.35);background:rgba(99,153,34,0.07)">III</div>
+          <div class="ph-titles"><div class="ph-title">Days 8–25 — Grow & Build Treasury</div><div class="ph-sub">Grow population for VPs and unlock Ancient Powers</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">📈</span><span>Push all fields toward level 5. Economy fuels troop numbers — your defence needs to scale with the growing threat of VP theft.</span></div>
+          <div class="step"><span class="step-ic">🪤</span><span>Upgrade <strong>Trapper</strong> to level 10+. At this level it catches a significant number of raiders automatically — great passive protection while you sleep.</span></div>
+          <div class="step"><span class="step-ic">🏰</span><span>Build <strong>Palisade</strong> (Gaul wall) to level 10. This multiplies the defensive power of all stationed troops — a Palisade-protected Swordsman is extremely hard to kill.</span></div>
+          <div class="step"><span class="step-ic">🏛</span><span>Build a <strong>Treasury</strong> to level 10. Activate Ancient Powers to help your alliance — even small bonuses applied daily add up enormously over a server.</span></div>
+          <div class="step"><span class="step-ic">🏘</span><span>Plan your <strong>second village</strong> — build <strong>Residence</strong> to level 10 and train 3 Settlers. Place the second village in a region your alliance is trying to control.</span></div>
+          <ol class="build-list">
+            <li>All fields → level 5</li>
+            <li>Palisade → level 10</li>
+            <li>Trapper → level 10</li>
+            <li>Treasury → level 10</li>
+            <li>Stable → level 10 (unlock Druidriders)</li>
+            <li>Residence → level 10 (settlers)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--gaul);border-color:rgba(99,153,34,0.35);background:rgba(99,153,34,0.07)">IV</div>
+          <div class="ph-titles"><div class="ph-title">Mid/Late Game — Protect the Alliance's VPs</div><div class="ph-sub">Gauls are the alliance's defensive backbone</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">🛡</span><span>Mass-produce <strong>Swordsmen</strong>. Station them at your own village and send reinforcements to any alliance village that's under attack. Speed means your troops arrive in time.</span></div>
+          <div class="step"><span class="step-ic">🔭</span><span>Maintain active <strong>Pathfinders</strong> scouting enemy villages in your region. Report troop counts and movements to your alliance leader — this intelligence saves VP losses.</span></div>
+          <div class="step"><span class="step-ic">🏘</span><span>Settle additional villages to increase your alliance's population share in key regions. More villages in a contested region helps tip control in your alliance's favour.</span></div>
+          <div class="step"><span class="step-ic">🏇</span><span>Build <strong>Haeduan</strong> cavalry if needed for offensive region control — pushing enemies out of high-VP areas your alliance wants to control.</span></div>
+          <div class="troop-grid">
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--gaul)">Swordsman</div>
+              <div class="troop-desc">Mass produce. Your villages should be nearly unconquerable for any similarly-sized enemy army.</div>
+              <div class="troop-tags"><span class="ttag t-def">Defence</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--gaul)">Druidrider</div>
+              <div class="troop-desc">Fast defensive cavalry — rush these to alliance villages under attack to arrive before the enemy.</div>
+              <div class="troop-tags"><span class="ttag t-def">Defence</span><span class="ttag t-cav">Fast</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--gaul)">Haeduan</div>
+              <div class="troop-desc">Offensive cavalry for pushing rivals out of regions your alliance is trying to control.</div>
+              <div class="troop-tags"><span class="ttag t-atk">Attack</span><span class="ttag t-cav">Cavalry</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEUTONS -->
+    <div class="tribe-body" id="tb-teuton">
+      <div class="tribe-intro">
+        <div class="tribe-bar" style="background:var(--teuton)"></div>
+        <div>
+          <h2>Teutons — Region Conquerors</h2>
+          <p>Teutons have the cheapest and most numerous troops. On this VP server, their role is to conquer enemy villages to drain rival alliances of Victory Points, and to raid inactives to stay resource-rich throughout.</p>
+          <div class="tags">
+            <span class="tag" style="color:var(--teuton);border-color:rgba(216,90,48,0.4);background:rgba(216,90,48,0.06)">Cheapest Troops</span>
+            <span class="tag" style="color:var(--teuton);border-color:rgba(216,90,48,0.4);background:rgba(216,90,48,0.06)">Raiding</span>
+            <span class="tag" style="color:var(--teuton);border-color:rgba(216,90,48,0.4);background:rgba(216,90,48,0.06)">Conquest Focus</span>
+            <span class="tag" style="color:var(--teuton);border-color:rgba(216,90,48,0.4);background:rgba(216,90,48,0.06)">VP Drainer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase open">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--teuton);border-color:rgba(216,90,48,0.35);background:rgba(216,90,48,0.07)">I</div>
+          <div class="ph-titles"><div class="ph-title">Days 1–3 — Economy First</div><div class="ph-sub">A large crop base is mandatory for Teuton armies</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">🌾</span><span>Upgrade all <strong>4 Cropland</strong> fields to level 1 then level 2. Teuton armies are enormous — they eat crop constantly.</span></div>
+          <div class="step"><span class="step-ic">🪵</span><span>Upgrade <strong>Woodcutter, Clay Pit, Iron Mine</strong> to level 1 then level 2.</span></div>
+          <div class="step"><span class="step-ic">🏗</span><span>Upgrade <strong>Main Building</strong> to level 3 immediately.</span></div>
+          <div class="step"><span class="step-ic">🏪</span><span>Build <strong>Warehouse</strong> and <strong>Granary</strong> — Teutons get 25% more storage capacity than other tribes. This is a big advantage for stockpiling raided resources.</span></div>
+          <div class="tip">Teutons supplement their economy through raiding. As soon as you have troops, send them to raid inactive Natar villages. The extra resources allow you to train troops faster and build sooner.</div>
+          <ol class="build-list">
+            <li>Croplands ×4 → level 2</li>
+            <li>Main Building → level 3</li>
+            <li>Woodcutter, Clay Pit, Iron Mine → level 2</li>
+            <li>Warehouse → level 2 (25% capacity bonus!)</li>
+            <li>Granary → level 2</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--teuton);border-color:rgba(216,90,48,0.35);background:rgba(216,90,48,0.07)">II</div>
+          <div class="ph-titles"><div class="ph-title">Days 4–7 — Train & Start Raiding</div><div class="ph-sub">Clubswingers on the field as fast as possible</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">⚔️</span><span>Build <strong>Barracks</strong> on day 4. Start training <strong>Clubswingers</strong> immediately and keep the queue full every single hour.</span></div>
+          <div class="step"><span class="step-ic">🏠</span><span>Build a <strong>Rally Point</strong> to send raids and watch for incoming attacks on your VP-holding village.</span></div>
+          <div class="step"><span class="step-ic">🪓</span><span>Send Clubswingers to raid inactive Natar villages near you. Raided resources go straight back into more training and building.</span></div>
+          <div class="step"><span class="step-ic">🛡</span><span>Train some <strong>Spearmen</strong> as home defence. Never send every troop out raiding — an empty village is easy to conquer and you'll lose all your VPs.</span></div>
+          <div class="step"><span class="step-ic">🏛</span><span>Build an <strong>Embassy</strong> (level 1) to secure your alliance membership and keep earning regional VPs.</span></div>
+          <div class="troop-grid">
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--teuton)">Clubswinger</div>
+              <div class="troop-desc">Cheapest unit in the game. Train hundreds. Use for raiding and as "wave 1" in attacks.</div>
+              <div class="troop-tags"><span class="ttag t-atk">Attack</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--teuton)">Spearman</div>
+              <div class="troop-desc">Your defensive unit. Keep a squad at home at all times to deter enemies from conquering your VP village.</div>
+              <div class="troop-tags"><span class="ttag t-def">Defence</span></div>
+            </div>
+          </div>
+          <div class="vp-note">On a VP server, your village holds accumulated Victory Points. Losing it to a conquest gives the enemy 75% of them. Always keep troops home — the Spearmen that guard your village are protecting VP, not just resources.</div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--teuton);border-color:rgba(216,90,48,0.35);background:rgba(216,90,48,0.07)">III</div>
+          <div class="ph-titles"><div class="ph-title">Days 8–25 — Expand & Build Treasury</div><div class="ph-sub">Start taking control of regions through conquest and population</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">📈</span><span>Push all fields toward level 5 while continuing to train troops. Use raided resources to help fund field upgrades.</span></div>
+          <div class="step"><span class="step-ic">🏰</span><span>Build an <strong>Earth Wall</strong> to level 10. Teutons are often retaliated against — a strong wall reduces the damage from counter-attacks.</span></div>
+          <div class="step"><span class="step-ic">🏇</span><span>Build a <strong>Stable</strong> and train <strong>Paladins</strong>. Faster cavalry means longer-range raiding and faster attacks on enemy villages in contested regions.</span></div>
+          <div class="step"><span class="step-ic">🏛</span><span>Build a <strong>Treasury</strong> to level 10 to activate Ancient Powers — especially combat-boosting powers during offensive operations.</span></div>
+          <div class="step"><span class="step-ic">🔨</span><span>Build a <strong>Smithy</strong> and research attack upgrades. Upgraded Clubswingers are significantly more powerful in large numbers.</span></div>
+          <div class="step"><span class="step-ic">🏘</span><span>Plan a <strong>second village</strong> in a region your alliance needs more population in. Teuton players with multiple villages in a region help shift control to your side.</span></div>
+          <ol class="build-list">
+            <li>All fields → level 5</li>
+            <li>Earth Wall → level 10</li>
+            <li>Academy → level 5</li>
+            <li>Smithy → level 5 (attack upgrades)</li>
+            <li>Stable → level 10 (unlock Paladins)</li>
+            <li>Treasury → level 10</li>
+            <li>Residence → level 10 (settlers for 2nd village)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-header" onclick="togglePhase(this)">
+          <div class="ph-num" style="color:var(--teuton);border-color:rgba(216,90,48,0.35);background:rgba(216,90,48,0.07)">IV</div>
+          <div class="ph-titles"><div class="ph-title">Mid/Late Game — Conquest & Region Control</div><div class="ph-sub">Conquer enemy villages to drain their VPs and tip regional control</div></div>
+          <span class="ph-chev">▼</span>
+        </div>
+        <div class="ph-body">
+          <div class="step"><span class="step-ic">⚔️</span><span>Your endgame role is <strong>conquering enemy villages in contested regions</strong>. Each conquest you make steals 75% of the enemy's stored VPs and removes their population from the region, potentially tipping regional control to your alliance.</span></div>
+          <div class="step"><span class="step-ic">🪓</span><span>Build up a large force of <strong>Teutonic Knights</strong> (most powerful attacking cavalry). These are your conquest weapons — save them for coordinated attacks your leader organises.</span></div>
+          <div class="step"><span class="step-ic">🌾</span><span>Max out your crop production. A large Teuton army consumes enormous crop — falling into negative crop kills your troops automatically.</span></div>
+          <div class="step"><span class="step-ic">📋</span><span>Coordinate with your leader before every conquest attack. Timed group attacks that overwhelm a defender simultaneously are far more effective than solo strikes.</span></div>
+          <div class="step"><span class="step-ic">🛡</span><span>Always maintain a home defence force of Spearmen. Enemies will counter-attack — and your VP-filled village is a target.</span></div>
+          <div class="troop-grid">
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--teuton)">Teutonic Knight</div>
+              <div class="troop-desc">Most powerful attacking cavalry. Your main weapon for village conquest and VP theft.</div>
+              <div class="troop-tags"><span class="ttag t-atk">Attack</span><span class="ttag t-cav">Cavalry</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--teuton)">Clubswinger</div>
+              <div class="troop-desc">Send hundreds as wave 1 to absorb the defender's fire before your Knights arrive.</div>
+              <div class="troop-tags"><span class="ttag t-atk">Attack</span></div>
+            </div>
+            <div class="troop-card">
+              <div class="troop-name" style="color:var(--teuton)">Paladin</div>
+              <div class="troop-desc">Fast cavalry for raids and smaller attacks. Useful for harassing enemies and controlling resource lines.</div>
+              <div class="troop-tags"><span class="ttag t-atk">Attack</span><span class="ttag t-cav">Cavalry</span></div>
+            </div>
+          </div>
+          <div class="warn">Never send your Teutonic Knights as wave 1 in an attack. They are too expensive to waste as fodder. Always lead with cheap Clubswingers first to absorb defenders, then follow with Knights.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ PANEL 3: ALLIANCE ROLES ============ -->
+  <div class="panel" id="panel-alliance">
+
+    <div class="vp-highlight" style="margin-top:8px">
+      <h3>The Core Principle: Every Player Contributes VP</h3>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>Unlike standard Travian where some players just "support" one Wonder village, on this server <strong>every player earns VP directly</strong> from their own villages. Everyone matters from day 1.</span></div>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>Your alliance wins by holding regions with your combined population. This is a team effort — the more your villages grow, the more regions you can control.</span></div>
+      <div class="vp-rule"><span class="vp-dot">◆</span><span>Losing a village is catastrophic — it removes population from a region (possibly losing you regional control) AND gives the enemy 75% of your stored VPs. Defend hard.</span></div>
+    </div>
+
+    <div class="sec-label">Alliance roles on this server</div>
+
+    <div class="role-grid">
+      <div class="role-card">
+        <span class="role-icon">🌾</span>
+        <div class="role-title">The Farmer (all tribes)</div>
+        <div class="role-desc">Focus on growing your village as large and fast as possible. Build every building, upgrade all fields, settle more villages. Your population is your VP contribution — bigger village = more daily VPs.</div>
+        <div class="role-best">Best for: players who log in once or twice daily</div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🛡</span>
+        <div class="role-title">The Defender (Gauls preferred)</div>
+        <div class="role-desc">Mass-produce defensive troops and station them at your own and allies' villages. When an enemy attacks to conquer a VP-rich village, your troops are the last line of protection. Speed makes Gauls ideal.</div>
+        <div class="role-best">Best for: active players who can respond to attack alerts quickly</div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">⚔️</span>
+        <div class="role-title">The Conqueror (Teutons preferred)</div>
+        <div class="role-desc">Build a large offensive army and conquer enemy villages in contested regions. Each conquest removes enemy population from a region and steals 75% of their VPs. Coordinate with the alliance leader for timing.</div>
+        <div class="role-best">Best for: experienced players who can log in several times daily</div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🔭</span>
+        <div class="role-title">The Scout (Gauls preferred)</div>
+        <div class="role-desc">Maintain Pathfinders and regularly scout enemy villages in your region. Report troop counts, movements, and building levels to your leader. Intelligence about incoming attacks lets defenders react in time to save VPs.</div>
+        <div class="role-best">Best for: any active player with a Gaul account</div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">⚡</span>
+        <div class="role-title">The Power Activator (any tribe)</div>
+        <div class="role-desc">Build a Treasury and be responsible for activating your region's Ancient Power every 24 hours. Coordinate with your leader to activate the right power at the right time — especially combat powers before big battles.</div>
+        <div class="role-best">Best for: reliable players who log in daily</div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🏘</span>
+        <div class="role-title">The Settler (any tribe)</div>
+        <div class="role-desc">Prioritise settling a second (and third) village in regions your alliance is trying to take over. Multiple alliance villages in one region help push population control to 50%+, unlocking VP production in that region.</div>
+        <div class="role-best">Best for: mid-game onwards for any player</div>
+      </div>
+    </div>
+
+    <div class="ornament">· · ·</div>
+
+    <div class="phase open">
+      <div class="ph-header" onclick="togglePhase(this)">
+        <div class="ph-num" style="color:var(--gold);border-color:rgba(200,168,85,0.35);background:rgba(200,168,85,0.07)">!</div>
+        <div class="ph-titles"><div class="ph-title">Critical alliance rules — read these carefully</div><div class="ph-sub">Breaking these costs your entire alliance Victory Points</div></div>
+        <span class="ph-chev">▼</span>
+      </div>
+      <div class="ph-body">
+        <div class="step"><span class="step-ic">🚫</span><span><strong>Never leave the alliance voluntarily</strong> — leaving costs you 50% of all Victory Points stored in your villages, and your old alliance loses all of your VPs too. Only leave if your leader explicitly tells you to.</span></div>
+        <div class="step"><span class="step-ic">📋</span><span><strong>Read alliance messages every day.</strong> Your leader will send instructions about which regions to settle in, when to attack, and when to reinforce. Missing a message can mean missing a coordinated attack that costs the whole team.</span></div>
+        <div class="step"><span class="step-ic">⏰</span><span><strong>Do not go inactive.</strong> If you're inactive for 72+ hours, your villages stop earning VPs and the points are redistributed among other members. Tell your leader in advance if you'll be away — they can assign a sitter to your account.</span></div>
+        <div class="step"><span class="step-ic">🏛</span><span><strong>Build an Embassy.</strong> Without an Embassy, you cannot be part of the alliance. Make sure it's built within your first few days and keep it there — never demolish it.</span></div>
+        <div class="step"><span class="step-ic">🗺</span><span><strong>Settle in regions your leader specifies.</strong> Settling randomly might put your second village in a region the alliance doesn't control — you earn zero VPs from it. Always ask where to settle next.</span></div>
+        <div class="step"><span class="step-ic">🛡</span><span><strong>Report incoming attacks immediately.</strong> If you spot a large attack coming, message the alliance at once. Defenders may be able to reach you in time to save your VPs.</span></div>
+      </div>
+    </div>
+
+    <div class="ornament">· · ·</div>
+
+    <div class="global-tips">
+      <h3>Universal Rules — All Tribes, All Roles</h3>
+      <div class="step" style="margin-bottom:7px"><span class="step-ic">🌾</span><span><strong>Crop is always priority 1.</strong> Running out of crop kills your troops automatically — devastating on a VP server.</span></div>
+      <div class="step" style="margin-bottom:7px"><span class="step-ic">🏗</span><span><strong>Never leave build queues empty.</strong> Population grows with every build. More population = more VP. Always be building something.</span></div>
+      <div class="step" style="margin-bottom:7px"><span class="step-ic">🏠</span><span><strong>Build Rally Point early.</strong> You need to see incoming attacks. A village conquered by surprise is the most painful VP loss possible.</span></div>
+      <div class="step" style="margin-bottom:7px"><span class="step-ic">🏛</span><span><strong>Build Embassy and Treasury as soon as possible.</strong> Embassy keeps you in the alliance. Treasury lets you activate Ancient Powers. Both are essential on this server type.</span></div>
+      <div class="step" style="margin-bottom:7px"><span class="step-ic">🏘</span><span><strong>Your second village is a major milestone.</strong> Settle it in a region your alliance controls. Two VP-earning villages are dramatically more powerful than one.</span></div>
+      <div class="step"><span class="step-ic">📩</span><span><strong>Communicate.</strong> Tell your leader your troop count, your VP total, and your plans. Coordination is how this server type is won.</span></div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Alliance Field Guide · Europe Server Edition · Annual Special — Victory Points Format</p>
+    <p style="margin-top:5px;font-size:11px">Share this link with all alliance members · Updated for the current server season</p>
+  </div>
+</footer>
+
+<script>
+  function switchPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function switchTribe(t, btn) {
+    document.querySelectorAll('.tribe-body').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tribe-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tb-' + t).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function togglePhase(header) {
+    header.closest('.phase').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
